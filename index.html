@@ -240,5 +240,31 @@ function renderDetail(r){
     <p class="note">점수 구성: 공매도 비율 30 · 커버 일수 15 · 잔고 증가 10 · 일별 공매도 비중 5 · 가격 점화 25 · Reddit 5${D.borrow ? " · 대차 수수료 10" : " (대차 수수료 미수집 → 나머지 항목을 100점으로 환산)"}. 각 항목은 전체 종목 중 상대 순위(백분위)로 계산합니다.</p></div>`;
 }
 </script>
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'short-squeeze',
+page:()=>{if(document.querySelector('#detail .detail'))return 'detail';const b=document.querySelector('.tabs .tab[aria-selected="true"]');return b?b.dataset.t:'rank'},
+pages:{
+rank:{label:'① 스퀴즈 순위',steps:[
+{sel:'#app .lag',k:'주의',h:'공매도 잔고는 월 2회',p:'FINRA(미국 금융산업규제기구) 공매도 잔고는 월 2회만 공개되고, 주가·거래량·일별 공매도 비중·Reddit 언급은 매일 바뀝니다.'},
+{sel:'#app .tabs',k:'탭',h:'네 가지 보기',p:'① 스퀴즈 순위 · ② 공매도 잔고 · ③ 오늘의 신호 · ④ 종목 검색. 탭마다 처음 들어가면 짧은 안내가 나옵니다.'},
+{sel:'#app [data-m]',k:'필터',h:'시가총액 · 거래대금 필터',p:'소형·저유동성 종목을 빼고 보려면 시가총액과 일 거래대금 하한을 올리세요. 모든 탭에 적용됩니다.'},
+{sel:'#pane [data-b]',k:'신호',h:'신호 배지로 거르기',p:'🚀 가격 점화 · ⚡ 상환 진행 · 🗣 Reddit 등 신호가 붙은 종목만 걸러 봅니다.'},
+{sel:'#pane .tbl-wrap',k:'순위',h:'스퀴즈 점수 순위표',p:'제목 칸을 누르면 그 기준으로 정렬됩니다. 줄을 누르면 아래에 공매도 잔고·일별 공매도 비중·주가 추이 상세가 열립니다.',ul:['커버 일수: 공매도 잔고를 평소 거래량으로 되사는 데 걸리는 일수','거래량 배율: 평소 대비 거래량']}]},
+si:{label:'② 공매도 잔고',steps:[
+{sel:'#pane .tbl-wrap',k:'잔고',h:'공매도 잔고 표',p:'FINRA 기준일 공매도 잔고와 직전 대비 증감입니다. 공매도 금액은 최근 주가로 환산했습니다. 제목 칸으로 정렬, 줄을 누르면 상세가 열립니다.'}]},
+today:{label:'③ 오늘의 신호',steps:[
+{sel:'#pane .sec',k:'신호',h:'오늘의 신호 묶음',p:'신호 종류별로 해당 종목을 모았습니다.',ul:['🚀 가격 점화: 공매도 비율 높은 종목의 20일 고점 돌파·거래량 급증','⚡ 상환 진행: 주가 상승과 함께 잔고 감소','📊 공매도 거래 비중 급등','🗣 Reddit 언급 급증']},
+{sel:'#pane tr[data-s]',k:'상세',h:'종목 눌러 상세',p:'줄을 누르면 그 종목 상세가 열립니다.'}]},
+search:{label:'④ 종목 검색',steps:[
+{sel:'#q',k:'검색',h:'종목 찾기',p:'티커나 회사명(예: GME)을 넣으면 필터와 관계없이 전체 종목에서 찾습니다.'}]},
+detail:{label:'종목 상세',steps:[
+{sel:'#detail .kv',k:'요약',h:'종목 요약',p:'스퀴즈 점수, 주가와 5일·20일 수익률, 시가총액 등입니다. 아래 배지는 현재 붙은 신호입니다.'},
+{sel:'#detail .charts',k:'차트',h:'추이 차트',p:'공매도 잔고(월 2회), 일별 공매도 거래 비중, 주가 흐름을 나란히 봅니다.'},
+{sel:'#detail .comp',k:'점수',h:'점수 구성',p:'스퀴즈 점수를 이루는 항목별 점수입니다. 같은 종목 줄을 다시 누르면 닫힙니다.'}]}
+}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
